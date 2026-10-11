@@ -1,0 +1,55 @@
+# ── dependencies / package caches ──
+node_modules/
+.pnpm-store/
+.npm/
+.yarn/
+__pycache__/
+*.pyc
+
+# ── builds & tooling output ──
+.next/
+dist/
+out/
+build/
+.cache/
+.turbo/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# ── secrets / env (keep the example) ──
+.env
+.env.*
+!.env.example
+
+# ── local trading database (personal trades & API keys live here) ──
+repo/apps/web/data/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+
+# ── HyperFrames video project: generated output ──
+videos/**/renders/
+videos/**/snapshots/
+videos/**/.hyperframes/
+videos/**/.thumbnails/
+videos/**/renders-log.txt
+
+# ── third-party reference footage (not ours to publish) ──
+referency/
+
+# ── logs ──
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# ── OS / editor ──
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+.claude/settings.local.json

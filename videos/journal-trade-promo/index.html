@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1920, height=1080">
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "JetBrains Mono"; font-weight: 400; src: url("assets/fonts/JetBrainsMono-400.woff2") format("woff2"); font-display: block; }
+      @font-face { font-family: "JetBrains Mono"; font-weight: 700; src: url("assets/fonts/JetBrainsMono-700.woff2") format("woff2"); font-display: block; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #08080a; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: #08080a; }
+      #root > div[data-composition-src] { position: absolute; inset: 0; }
+
+      /* HUD chrome (reference: corner brackets, scene index, timecode, progress) */
+      #hud { position: absolute; inset: 0; z-index: 50; pointer-events: none; --hud: #f4f2ec;
+        color: var(--hud); font: 400 15px/1 "JetBrains Mono", monospace; letter-spacing: 0.14em; text-transform: uppercase; }
+      .hud-corner { position: absolute; width: 30px; height: 30px; border-color: var(--hud); border-style: solid; opacity: 0.7; }
+      #hud-c1 { left: 40px; top: 40px; border-width: 2px 0 0 2px; }
+      #hud-c2 { right: 40px; top: 40px; border-width: 2px 2px 0 0; }
+      #hud-c3 { left: 40px; bottom: 40px; border-width: 0 0 2px 2px; }
+      #hud-c4 { right: 40px; bottom: 40px; border-width: 0 2px 2px 0; }
+      #hud-brand { position: absolute; left: 90px; top: 52px; opacity: 0.85; }
+      #hud-brand b { font-weight: 700; }
+      .hud-scene { position: absolute; right: 90px; top: 52px; opacity: 0.85; text-align: right; }
+      #hud-tc { position: absolute; left: 90px; bottom: 52px; opacity: 0.7; counter-reset: sec var(--sec) fr var(--fr); }
+      #hud-tc::before { content: "00:00:" counter(sec, decimal-leading-zero) ":" counter(fr, decimal-leading-zero) "  ·  60 FPS"; }
+      #hud-spec { position: absolute; right: 90px; bottom: 52px; opacity: 0.7; }
+      #hud-track { position: absolute; left: 90px; right: 90px; bottom: 82px; height: 1px; background: var(--hud); opacity: 0.18; }
+      #hud-bar { position: absolute; left: 90px; right: 90px; bottom: 82px; height: 2px; background: var(--hud); opacity: 0.8; transform-origin: 0 50%; }
+    </style>
+  </head>
+  <body>
+    <div data-hf-id="hf-ztn3" id="root" data-composition-id="main" data-width="1920" data-height="1080" data-duration="45">
+      <div data-hf-id="hf-mw6n" id="el-s01" data-composition-id="s01-hook" data-composition-src="compositions/s01-hook.html" data-start="0" data-duration="3" data-track-index="1"></div>
+      <div data-hf-id="hf-cvnk" id="el-s02" data-composition-id="s02-chaos" data-composition-src="compositions/s02-chaos.html" data-start="3" data-duration="4" data-track-index="1"></div>
+      <div data-hf-id="hf-9jgu" id="el-s03" data-composition-id="s03-pain" data-composition-src="compositions/s03-pain.html" data-start="7" data-duration="3" data-track-index="1"></div>
+      <div data-hf-id="hf-4arm" id="el-s04" data-composition-id="s04-turn" data-composition-src="compositions/s04-turn.html" data-start="10" data-duration="2" data-track-index="1"></div>
+      <div data-hf-id="hf-ndbp" id="el-s05" data-composition-id="s05-sync" data-composition-src="compositions/s05-sync.html" data-start="12" data-duration="4" data-track-index="1"></div>
+      <div data-hf-id="hf-n028" id="el-s06" data-composition-id="s06-dashboard" data-composition-src="compositions/s06-dashboard.html" data-start="16" data-duration="4" data-track-index="1"></div>
+      <div data-hf-id="hf-1r1s" id="el-s07" data-composition-id="s07-calendar" data-composition-src="compositions/s07-calendar.html" data-start="20" data-duration="4" data-track-index="1"></div>
+      <div data-hf-id="hf-6dlz" id="el-s08" data-composition-id="s08-journal" data-composition-src="compositions/s08-journal.html" data-start="24" data-duration="4" data-track-index="1"></div>
+      <div data-hf-id="hf-83lc" id="el-s09" data-composition-id="s09-playbook" data-composition-src="compositions/s09-playbook.html" data-start="28" data-duration="4" data-track-index="1"></div>
+      <div data-hf-id="hf-cqz3" id="el-s10" data-composition-id="s10-analytics" data-composition-src="compositions/s10-analytics.html" data-start="32" data-duration="4" data-track-index="1"></div>
+      <div data-hf-id="hf-qcbq" id="el-s11" data-composition-id="s11-payoff" data-composition-src="compositions/s11-payoff.html" data-start="36" data-duration="4" data-track-index="1"></div>
+      <div data-hf-id="hf-20ub" id="el-s12" data-composition-id="s12-outro" data-composition-src="compositions/s12-outro.html" data-start="40" data-duration="5" data-track-index="1"></div>
+
+      <div data-hf-id="hf-rclj" id="hud" class="clip" data-start="0" data-duration="45" data-track-index="9">
+        <div data-hf-id="hf-n53l" id="hud-c1" class="hud-corner"></div><div data-hf-id="hf-r37m" id="hud-c2" class="hud-corner"></div>
+        <div data-hf-id="hf-v1bn" id="hud-c3" class="hud-corner"></div><div data-hf-id="hf-7ju4" id="hud-c4" class="hud-corner"></div>
+        <div data-hf-id="hf-k217" id="hud-brand"><b data-hf-id="hf-jz8j">Journal-Trade</b> — Promo 2026</div>
+        <div data-hf-id="hf-h28r" id="hud-scene-01" class="hud-scene clip" data-start="0" data-duration="3">01 — The habit</div>
+        <div data-hf-id="hf-pak7" id="hud-scene-02" class="hud-scene clip" data-start="3" data-duration="4">02 — The mess</div>
+        <div data-hf-id="hf-2mn7" id="hud-scene-03" class="hud-scene clip" data-start="7" data-duration="3">03 — The cost</div>
+        <div data-hf-id="hf-qdsu" id="hud-scene-04" class="hud-scene clip" data-start="10" data-duration="2">04 — The turn</div>
+        <div data-hf-id="hf-2rhr" id="hud-scene-05" class="hud-scene clip" data-start="12" data-duration="4">05 — Auto-sync</div>
+        <div data-hf-id="hf-aobs" id="hud-scene-06" class="hud-scene clip" data-start="16" data-duration="4">06 — Dashboard</div>
+        <div data-hf-id="hf-c2qx" id="hud-scene-07" class="hud-scene clip" data-start="20" data-duration="4">07 — Calendar</div>
+        <div data-hf-id="hf-21zk" id="hud-scene-08" class="hud-scene clip" data-start="24" data-duration="4">08 — Journal</div>
+        <div data-hf-id="hf-4wax" id="hud-scene-09" class="hud-scene clip" data-start="28" data-duration="4">09 — Playbooks</div>
+        <div data-hf-id="hf-we7s" id="hud-scene-10" class="hud-scene clip" data-start="32" data-duration="4">10 — Analytics</div>
+        <div data-hf-id="hf-bhxc" id="hud-scene-11" class="hud-scene clip" data-start="36" data-duration="4">11 — Discipline</div>
+        <div data-hf-id="hf-dtca" id="hud-scene-12" class="hud-scene clip" data-start="40" data-duration="5">12 — Journal-Trade</div>
+        <div data-hf-id="hf-gwmm" id="hud-tc"></div>
+        <div data-hf-id="hf-zrxz" id="hud-spec">1920 × 1080 · Binance · Bybit · OKX</div>
+        <div data-hf-id="hf-o17q" id="hud-track"></div>
+        <div data-hf-id="hf-6vus" id="hud-bar"></div>
+      </div>
+
+      <!-- music: song drop (9.29s in the file) lands on the "NOT ANYMORE." slam at 10.0s -->
+      <audio id="bgm" src="assets/the_mountain-pop-pop-music-576583.mp3" data-start="0.71" data-duration="44.29" data-media-start="0" data-volume="0.58" data-fade-in="0.3" data-fade-out="2.2" data-track-index="20"></audio>
+      <!-- synthesized SFX bus, cue sheet in tools/build_sfx.py -->
+      <audio id="sfx" src="assets/sfx-bus.wav" data-start="0" data-duration="45" data-volume="0.72" data-track-index="21"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      // timecode via CSS counters: tweened integer custom properties stay seek-safe
+      // timecode = floor of the playhead (steps() eases round up mid-second)
+      const tcEl = document.querySelector("#hud-tc"), tc = { t: 0 };
+      const paintTc = () => {
+        const f = Math.min(Math.round(tc.t * 60), 2699);
+        tcEl.style.setProperty("--sec", Math.floor(f / 60));
+        tcEl.style.setProperty("--fr", f % 60);
+      };
+      paintTc();
+      tl.to(tc, { t: 45, duration: 45, ease: "none", onUpdate: paintTc }, 0);
+      tl.fromTo("#hud-bar", { scaleX: 0 }, { scaleX: 1, duration: 45, ease: "none" }, 0);
+      // HUD ink flips on light scenes: paper (s02, s07), red (s03), lime (s04), green (s09)
+      const light = [[3, 7], [7, 10], [10, 12], [20, 24], [28, 32]];
+      tl.set("#hud", { "--hud": "#f4f2ec" }, 0);
+      light.forEach(([a, b]) => { tl.set("#hud", { "--hud": "#08080a" }, a); tl.set("#hud", { "--hud": "#f4f2ec" }, b); });
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

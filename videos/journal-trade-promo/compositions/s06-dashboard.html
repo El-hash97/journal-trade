@@ -1,0 +1,95 @@
+<template>
+  <style>
+    @font-face { font-family: "Archivo Black"; src: url("../assets/fonts/ArchivoBlack-400.woff2") format("woff2"); font-display: block; }
+    @font-face { font-family: "JetBrains Mono"; font-weight: 400; src: url("../assets/fonts/JetBrainsMono-400.woff2") format("woff2"); font-display: block; }
+    @font-face { font-family: "JetBrains Mono"; font-weight: 700; src: url("../assets/fonts/JetBrainsMono-700.woff2") format("woff2"); font-display: block; }
+    #root { position: absolute; inset: 0; overflow: hidden; color: #f4f2ec; font-family: "JetBrains Mono", monospace; }
+    #s06-bg { position: absolute; inset: 0; background: #08080a; }
+    #s06-k { position: absolute; left: 160px; top: 170px; font-size: 16px; letter-spacing: 0.2em; color: #9c9ca6; }
+    #s06-h { position: absolute; left: 160px; top: 205px; font: 400 76px/1 "Archivo Black", sans-serif; letter-spacing: -0.03em; }
+    #s06-chart { position: absolute; left: 160px; top: 340px; width: 1080px; height: 560px; border-radius: 22px; background: #101013; border: 1.5px solid #222228; }
+    #s06-svg { position: absolute; left: 40px; top: 70px; width: 930px; height: 440px; overflow: visible; }
+    #s06-ct { position: absolute; left: 40px; top: 26px; font-size: 15px; letter-spacing: 0.18em; color: #9c9ca6; }
+    .s06-ax { font-size: 13px; fill: #5c5c66; font-family: "JetBrains Mono", monospace; }
+    .s06-card { position: absolute; left: 1320px; width: 440px; height: 170px; border-radius: 22px; background: #101013; border: 1.5px solid #222228; padding: 26px 30px; }
+    .s06-card span { font-size: 15px; letter-spacing: 0.18em; color: #9c9ca6; }
+    .s06-card b { display: block; margin-top: 18px; font: 400 64px/1 "Archivo Black", sans-serif; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+    .s06-card small { display: block; margin-top: 12px; font-size: 14px; color: #6c6c76; letter-spacing: 0.08em; }
+    #s06-ring { position: absolute; right: 30px; top: 30px; width: 110px; height: 110px; transform: rotate(-90deg); }
+  </style>
+  <div data-hf-id="hf-zmn7" id="root" data-composition-id="s06-dashboard" data-width="1920" data-height="1080">
+    <div data-hf-id="hf-caun" id="s06-bg" class="clip" data-start="0" data-duration="4" data-track-index="0"></div>
+    <div data-hf-id="hf-tm07" id="s06-k">DASHBOARD · DEMO CRYPTO · SEP 11 — OCT 10</div>
+    <div data-hf-id="hf-yzg1" id="s06-h">Every number, at a glance.</div>
+
+    <div data-hf-id="hf-e9fx" id="s06-chart">
+      <div data-hf-id="hf-n09l" id="s06-ct">EQUITY CURVE · NET P&amp;L CUMULATIVE</div>
+      <svg data-hf-id="hf-6kwv" id="s06-svg" viewBox="0 0 930 440">
+        <defs data-hf-id="hf-mh0t">
+          <lineargradient data-hf-id="hf-fvy8" id="s06-grad" x1="0" y1="0" x2="0" y2="1">
+            <stop data-hf-id="hf-gs7j" offset="0" stop-color="#16e07a" stop-opacity="0.35" />
+            <stop data-hf-id="hf-fo1i" offset="1" stop-color="#16e07a" stop-opacity="0" />
+          </lineargradient>
+          <clippath data-hf-id="hf-f63t" id="s06-clip"><rect data-hf-id="hf-i2mj" id="s06-cliprect" x="0" y="-20" width="0" height="480" /></clippath>
+        </defs>
+        <g data-hf-id="hf-mj13" id="s06-grid" stroke="#1d1d23" stroke-width="1" />
+        <path data-hf-id="hf-tvuz" id="s06-area" fill="url(#s06-grad)" clip-path="url(#s06-clip)" />
+        <path data-hf-id="hf-02en" id="s06-line" fill="none" stroke="#16e07a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+        <circle data-hf-id="hf-zkkp" id="s06-tipglow" r="22" fill="#16e07a" opacity="0.25" />
+        <circle data-hf-id="hf-8vzi" id="s06-tip" r="9" fill="#16e07a" />
+      </svg>
+    </div>
+
+    <div data-hf-id="hf-71ks" id="s06-c1" class="s06-card" style="top:340px"><span data-hf-id="hf-se0u">NET P&amp;L</span><b data-hf-id="hf-3cvg" id="s06-v1" style="color:#16e07a">+$0.00</b><small data-hf-id="hf-c1ai">58 TRADES · FEES INCLUDED</small></div>
+    <div data-hf-id="hf-qecp" id="s06-c2" class="s06-card" style="top:535px"><span data-hf-id="hf-l4zh">WIN RATE</span><b data-hf-id="hf-mlh1" id="s06-v2">0.0%</b><small data-hf-id="hf-jtq8">31 WINS · 27 LOSSES</small>
+      <svg data-hf-id="hf-ydlf" id="s06-ring" viewBox="0 0 110 110"><circle data-hf-id="hf-im0w" cx="55" cy="55" r="46" fill="none" stroke="#1d1d23" stroke-width="12" /><circle data-hf-id="hf-frkw" id="s06-arc" cx="55" cy="55" r="46" fill="none" stroke="#16e07a" stroke-width="12" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" /></svg>
+    </div>
+    <div data-hf-id="hf-q597" id="s06-c3" class="s06-card" style="top:730px"><span data-hf-id="hf-2dca">PROFIT FACTOR</span><b data-hf-id="hf-63ur" id="s06-v3">0.00</b><small data-hf-id="hf-2a0h">GROSS WINS ÷ GROSS LOSSES</small></div>
+  </div>
+  <script>
+    (() => {
+      // equity snapshot from data/demo.json (Demo Crypto, 58 closed trades)
+      const eq = [-33.88,-77.52,-11.61,58.54,7.74,-16.71,-93.12,-151.29,-172.82,-111.59,-27.73,-80.28,-46.26,-127.61,-1.55,117.44,67.36,33.23,-11.06,18.28,-39.35,-76.39,30.04,233.15,221.31,244.96,287.98,359.3,325.92,366.36,479.59,564.48,487.68,637.05,675.88,740.12,662.82,714.49,927.57,941.65,900.73,854.01,796.09,929.52,840.79,870.25,749.83,874.07,814.34,914.68,971.65,880.97,918.47,1026.74,1173.72,1139.42,1015.97,1038.89];
+      const W = 930, H = 440, lo = -250, hi = 1250;
+      const px = (i) => (i / (eq.length - 1)) * W;
+      const py = (v) => H - ((v - lo) / (hi - lo)) * H;
+      const pts = eq.map((v, i) => `${px(i).toFixed(1)} ${py(v).toFixed(1)}`);
+      const line = document.querySelector("#s06-line");
+      line.setAttribute("d", "M" + pts.join(" L"));
+      document.querySelector("#s06-area").setAttribute("d", `M0 ${py(lo)} L` + pts.join(" L") + ` L${W} ${py(lo)} Z`);
+      const grid = document.querySelector("#s06-grid");
+      [0, 250, 500, 750, 1000].forEach((v) => {
+        grid.insertAdjacentHTML("beforeend", `<line x1="0" x2="${W}" y1="${py(v)}" y2="${py(v)}" /><text class="s06-ax" x="${W + 16}" y="${py(v) + 4}">$${v}</text>`);
+      });
+      const len = line.getTotalLength();
+      const tip = document.querySelector("#s06-tip"), glow = document.querySelector("#s06-tipglow");
+      const clipRect = document.querySelector("#s06-cliprect");
+      const draw = { p: 0 };
+      const render = () => {
+        const pt = line.getPointAtLength(draw.p * len);
+        line.style.strokeDasharray = len;
+        line.style.strokeDashoffset = len * (1 - draw.p);
+        tip.setAttribute("cx", pt.x); tip.setAttribute("cy", pt.y);
+        glow.setAttribute("cx", pt.x); glow.setAttribute("cy", pt.y);
+        clipRect.setAttribute("width", pt.x);
+      };
+      render();
+
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s06-k", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0);
+      tl.fromTo("#s06-h", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 0.05);
+      tl.fromTo("#s06-chart", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }, 0.1);
+      tl.to(draw, { p: 1, duration: 2.4, ease: "power2.inOut", onUpdate: render }, 0.35);
+      tl.fromTo("#s06-tipglow", { opacity: 0.35 }, { opacity: 0.05, duration: 0.5, repeat: 6, yoyo: true, ease: "sine.inOut" }, 0.4);
+      tl.fromTo(".s06-card", { x: 80, opacity: 0 }, { x: 0, opacity: 1, duration: 0.55, stagger: 0.18, ease: "expo.out" }, 0.4);
+      const v = { a: 0, b: 0, c: 0 };
+      const e1 = document.querySelector("#s06-v1"), e2 = document.querySelector("#s06-v2"), e3 = document.querySelector("#s06-v3");
+      tl.to(v, { a: 1038.89, duration: 1.8, ease: "power3.out", onUpdate: () => { e1.textContent = "+$" + v.a.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); } }, 0.6);
+      tl.to(v, { b: 53.4, duration: 1.6, ease: "power3.out", onUpdate: () => { e2.textContent = v.b.toFixed(1) + "%"; } }, 0.8);
+      tl.to("#s06-arc", { strokeDashoffset: 100 - 53.4, duration: 1.6, ease: "power3.out" }, 0.8);
+      tl.to(v, { c: 1.68, duration: 1.4, ease: "power3.out", onUpdate: () => { e3.textContent = v.c.toFixed(2); } }, 1.0);
+      tl.to("#s06-c1", { borderColor: "#16e07a", duration: 0.3, yoyo: true, repeat: 1 }, 2.5);
+      window.__timelines["s06-dashboard"] = tl;
+    })();
+  </script>
+</template>

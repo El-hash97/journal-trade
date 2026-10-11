@@ -1,0 +1,84 @@
+<template>
+  <style>
+    @font-face { font-family: "Archivo Black"; src: url("../assets/fonts/ArchivoBlack-400.woff2") format("woff2"); font-display: block; }
+    @font-face { font-family: "Instrument Serif"; font-style: italic; src: url("../assets/fonts/InstrumentSerif-Italic.woff2") format("woff2"); font-display: block; }
+    @font-face { font-family: "JetBrains Mono"; font-weight: 400; src: url("../assets/fonts/JetBrainsMono-400.woff2") format("woff2"); font-display: block; }
+    @font-face { font-family: "JetBrains Mono"; font-weight: 700; src: url("../assets/fonts/JetBrainsMono-700.woff2") format("woff2"); font-display: block; }
+    #root { position: absolute; inset: 0; overflow: hidden; color: #08080a; font-family: "JetBrains Mono", monospace; }
+    #s07-bg { position: absolute; inset: 0; background: #f4f2ec; }
+    .s07-ln { position: absolute; left: 160px; font: 400 168px/1 "Archivo Black", sans-serif; letter-spacing: -0.04em; overflow: hidden; padding-bottom: 0.06em; }
+    .s07-ln span { display: inline-block; }
+    #s07-it { position: absolute; left: 166px; top: 760px; font: italic 400 130px/1 "Instrument Serif", serif; color: #0b7a3e; overflow: hidden; padding-bottom: 0.12em; }
+    #s07-it span { display: inline-block; }
+    #s07-cal { position: absolute; left: 900px; top: 250px; width: 860px; height: 680px; }
+    #s07-head { display: flex; justify-content: space-between; font-size: 18px; letter-spacing: 0.16em; }
+    #s07-head b { font-weight: 700; color: #0b7a3e; }
+    #s07-wd { position: absolute; top: 74px; left: 0; display: grid; grid-template-columns: repeat(7, 112px); gap: 10px; font-size: 14px; letter-spacing: 0.14em; color: #5a5954; }
+    #s07-grid { position: absolute; left: 0; top: 110px; width: 844px; height: 540px; transform-origin: 422px 270px; }
+    .s07-cell { position: absolute; width: 112px; height: 100px; border-radius: 12px; padding: 12px 12px; display: flex; flex-direction: column; justify-content: space-between; font-size: 15px; }
+    .s07-cell b { font-weight: 700; font-size: 17px; }
+    #s07-call { position: absolute; left: 1150px; top: 430px; width: 420px; padding: 28px 30px; border-radius: 20px; background: #08080a; color: #f4f2ec; box-shadow: 0 30px 60px rgba(8, 8, 10, 0.25); }
+    #s07-call span { font-size: 15px; letter-spacing: 0.18em; color: #9c9ca6; }
+    #s07-call b { display: block; margin: 14px 0 12px; font: 400 64px/1 "Archivo Black", sans-serif; color: #16e07a; }
+    #s07-call small { font-size: 15px; letter-spacing: 0.1em; color: #c9c7bf; }
+  </style>
+  <div data-hf-id="hf-2uoe" id="root" data-composition-id="s07-calendar" data-width="1920" data-height="1080">
+    <div data-hf-id="hf-whjs" id="s07-bg" class="clip" data-start="0" data-duration="4" data-track-index="0"></div>
+    <div data-hf-id="hf-2zre" class="s07-ln" style="top:240px"><span data-hf-id="hf-1y3o">SEE</span></div>
+    <div data-hf-id="hf-o0nn" class="s07-ln" style="top:410px"><span data-hf-id="hf-egtc">EVERY</span></div>
+    <div data-hf-id="hf-ubn5" class="s07-ln" style="top:580px"><span data-hf-id="hf-k5mh">DAY</span></div>
+    <div data-hf-id="hf-mem3" id="s07-it"><span data-hf-id="hf-bvq9">clearly.</span></div>
+
+    <div data-hf-id="hf-or3s" id="s07-cal">
+      <div data-hf-id="hf-anv6" id="s07-head"><span data-hf-id="hf-zmst">CALENDAR · SEP 11 — OCT 10, 2026</span><b data-hf-id="hf-sbyb">+$1,038.89</b></div>
+      <div data-hf-id="hf-pw6t" id="s07-wd"><span data-hf-id="hf-nfyl">MON</span><span data-hf-id="hf-08i9">TUE</span><span data-hf-id="hf-xn0z">WED</span><span data-hf-id="hf-dsuo">THU</span><span data-hf-id="hf-z8yc">FRI</span><span data-hf-id="hf-gdeb">SAT</span><span data-hf-id="hf-8cmt">SUN</span></div>
+      <div data-hf-id="hf-xwqk" id="s07-grid"></div>
+    </div>
+    <div data-hf-id="hf-me0s" id="s07-call"><span data-hf-id="hf-5y09" data-layout-allow-overlap="">SUN · SEP 20</span><b data-hf-id="hf-wk28" data-layout-allow-overlap="">+$297.69</b><small data-hf-id="hf-khx1" data-layout-allow-overlap="">BEST DAY OF THE MONTH</small></div>
+  </div>
+  <script>
+    (() => {
+      // daily net P&L from data/demo.json; missing days had no trades
+      const daily = {"2026-09-11":-77.52,"2026-09-12":136.07,"2026-09-13":-151.67,"2026-09-14":-18.47,"2026-09-15":31.31,"2026-09-16":78.74,"2026-09-17":-9.51,"2026-09-18":29.34,"2026-09-19":-94.67,"2026-09-20":297.69,"2026-09-21":104.62,"2026-09-22":40.44,"2026-09-23":121.32,"2026-09-25":252.44,"2026-09-26":187.45,"2026-09-28":14.08,"2026-09-30":-40.92,"2026-10-02":-59.93,"2026-10-03":29.46,"2026-10-05":-120.43,"2026-10-06":164.86,"2026-10-07":-33.71,"2026-10-08":292.75,"2026-10-09":-157.74,"2026-10-10":22.92};
+      const days = [];
+      for (let d = 11; d <= 30; d++) days.push(["09", d]);
+      for (let d = 1; d <= 10; d++) days.push(["10", d]);
+      const grid = document.querySelector("#s07-grid");
+      days.forEach(([m, d], i) => {
+        const pos = i + 4; // Sep 11 2026 is a Friday (Mon-first grid)
+        const row = Math.floor(pos / 7), col = pos % 7;
+        const p = daily[`2026-${m}-${String(d).padStart(2, "0")}`];
+        const a = p === undefined ? 0 : 0.22 + 0.78 * Math.min(Math.abs(p) / 300, 1);
+        const bg = p === undefined ? "#e6e4dc" : p >= 0 ? `rgba(22,224,122,${a.toFixed(2)})` : `rgba(229,56,59,${a.toFixed(2)})`;
+        const txt = p === undefined ? "—" : (p >= 0 ? "+" : "−") + Math.abs(Math.round(p));
+        const el = document.createElement("div");
+        el.className = "s07-cell";
+        el.id = `s07-c${i}`;
+        el.dataset.diag = row + col;
+        el.style.cssText = `left:${col * 122}px;top:${row * 110}px;background:${bg};`;
+        el.innerHTML = `<span>${d === 1 || i === 0 ? (m === "09" ? "SEP " : "OCT ") + d : d}</span><b>${txt}</b>`;
+        grid.appendChild(el);
+      });
+      const cells = gsap.utils.toArray("#s07-grid .s07-cell");
+
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(".s07-ln span", { yPercent: 105 }, { yPercent: 0, duration: 0.55, stagger: 0.12, ease: "expo.out" }, 0);
+      tl.fromTo("#s07-it span", { yPercent: 110 }, { yPercent: 0, duration: 0.6, ease: "expo.out" }, 0.55);
+      tl.fromTo(["#s07-head", "#s07-wd"], { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.15);
+      cells.forEach((c) => {
+        tl.fromTo(c, { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.38, ease: "back.out(2)" }, 0.3 + Number(c.dataset.diag) * 0.07);
+      });
+      // camera push to the best day, others recede
+      const best = document.querySelector("#s07-c9");
+      tl.to(cells.filter((c) => c !== best), { opacity: 0.22, duration: 0.5, ease: "power2.out" }, 2.0);
+      // gentle push on the grid; the best day itself lifts (stays inside the frame)
+      tl.to("#s07-grid", { scale: 1.04, duration: 0.8, ease: "expo.inOut" }, 2.0);
+      tl.set(best, { zIndex: 5 }, 2.0);
+      tl.to(best, { scale: 1.3, duration: 0.6, ease: "back.out(1.8)" }, 2.1);
+      tl.to(best, { boxShadow: "0 0 0 4px #08080a, 0 24px 48px rgba(8,8,10,0.25)", duration: 0.3 }, 2.3);
+      tl.to(["#s07-head", "#s07-wd"], { opacity: 0.2, duration: 0.4 }, 2.0);
+      tl.fromTo("#s07-call", { opacity: 0, x: 40, scale: 0.92 }, { opacity: 1, x: 0, scale: 1, duration: 0.5, ease: "back.out(1.6)" }, 2.55);
+      window.__timelines["s07-calendar"] = tl;
+    })();
+  </script>
+</template>

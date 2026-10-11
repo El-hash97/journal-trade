@@ -1,0 +1,100 @@
+<template>
+  <style>
+    @font-face { font-family: "Archivo Black"; src: url("../assets/fonts/ArchivoBlack-400.woff2") format("woff2"); font-display: block; }
+    @font-face { font-family: "JetBrains Mono"; font-weight: 400; src: url("../assets/fonts/JetBrainsMono-400.woff2") format("woff2"); font-display: block; }
+    @font-face { font-family: "JetBrains Mono"; font-weight: 700; src: url("../assets/fonts/JetBrainsMono-700.woff2") format("woff2"); font-display: block; }
+    #root { position: absolute; inset: 0; overflow: hidden; color: #f4f2ec; font-family: "JetBrains Mono", monospace; }
+    #s10-bg { position: absolute; inset: 0; background: #08080a; }
+    #s10-k { position: absolute; left: 160px; top: 170px; font-size: 16px; letter-spacing: 0.2em; color: #9c9ca6; }
+    #s10-h { position: absolute; left: 160px; top: 205px; font: 400 76px/1 "Archivo Black", sans-serif; letter-spacing: -0.03em; }
+    .s10-t { position: absolute; border-radius: 22px; background: #101013; border: 1.5px solid #222228; padding: 28px 32px; overflow: hidden; }
+    .s10-lbl { font-size: 14px; letter-spacing: 0.2em; color: #9c9ca6; }
+    #s10-t1 { left: 160px; top: 320px; width: 1000px; height: 330px; }
+    #s10-t2 { left: 1180px; top: 320px; width: 580px; height: 330px; }
+    #s10-t3 { left: 160px; top: 670px; width: 780px; height: 260px; }
+    #s10-t4 { left: 960px; top: 670px; width: 800px; height: 260px; }
+    .s10-br { display: grid; grid-template-columns: 250px 1fr 120px; align-items: center; gap: 18px; margin-top: 30px; font-size: 19px; }
+    .s10-bar { height: 34px; border-radius: 8px; background: #16e07a; transform-origin: 0 50%; }
+    .s10-br b { text-align: right; font-weight: 700; color: #16e07a; }
+    #s10-donut { position: absolute; left: 30px; top: 70px; width: 240px; height: 240px; transform: rotate(-90deg); }
+    #s10-dc { position: absolute; left: 30px; top: 70px; width: 240px; height: 240px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    #s10-dc b { font: 400 32px/1 "Archivo Black", sans-serif; }
+    #s10-dc span { font-size: 12px; letter-spacing: 0.16em; color: #9c9ca6; margin-top: 8px; }
+    #s10-leg { position: absolute; left: 310px; top: 90px; font-size: 17px; line-height: 2.05; }
+    #s10-leg i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 12px; }
+    #s10-dots { margin-top: 64px; display: grid; grid-template-columns: repeat(15, 24px); gap: 12px 10px; }
+    .s10-d { width: 24px; height: 24px; border-radius: 7px; background: #1d1d23; }
+    #s10-t3 .s10-sum { position: absolute; right: 32px; top: 26px; text-align: right; }
+    .s10-sum b { font: 400 40px/1 "Archivo Black", sans-serif; color: #16e07a; }
+    .s10-sum span { display: block; font-size: 13px; letter-spacing: 0.16em; color: #9c9ca6; margin-top: 6px; }
+    #s10-mn { position: absolute; left: 32px; top: 70px; font: 400 150px/1 "Archivo Black", sans-serif; color: #f0b90b; }
+    #s10-mt { position: absolute; left: 230px; top: 92px; width: 520px; font-size: 20px; line-height: 1.6; color: #c9c7bf; }
+    #s10-mt b { color: #f4f2ec; }
+  </style>
+  <div data-hf-id="hf-5hqs" id="root" data-composition-id="s10-analytics" data-width="1920" data-height="1080">
+    <div data-hf-id="hf-jmh0" id="s10-bg" class="clip" data-start="0" data-duration="4" data-track-index="0"></div>
+    <div data-hf-id="hf-m82r" id="s10-k">REPORTS · PROGRESS · MISSED TRADES</div>
+    <div data-hf-id="hf-gkx4" id="s10-h">Know what actually works.</div>
+
+    <div data-hf-id="hf-n3c5" id="s10-t1" class="s10-t">
+      <div data-hf-id="hf-9tim" class="s10-lbl">NET P&amp;L BY PLAYBOOK</div>
+      <div data-hf-id="hf-fy5p" class="s10-br"><span data-hf-id="hf-e7ho">Range Fade</span><div data-hf-id="hf-icxk" class="s10-bar" style="width:100%"></div><b data-hf-id="hf-9zcu">+$404</b></div>
+      <div data-hf-id="hf-04f5" class="s10-br"><span data-hf-id="hf-fjpd">Trend Pullback EMA</span><div data-hf-id="hf-9alq" class="s10-bar" style="width:63%;opacity:.75"></div><b data-hf-id="hf-azgp">+$254</b></div>
+      <div data-hf-id="hf-1bc8" class="s10-br"><span data-hf-id="hf-vkgp">Breakout Retest</span><div data-hf-id="hf-ar1e" class="s10-bar" style="width:47%;opacity:.55"></div><b data-hf-id="hf-34kb">+$191</b></div>
+    </div>
+
+    <div data-hf-id="hf-r1g6" id="s10-t2" class="s10-t">
+      <div data-hf-id="hf-69ig" class="s10-lbl">WINNERS BY SYMBOL</div>
+      <svg data-hf-id="hf-ltoc" id="s10-donut" viewBox="0 0 240 240"><circle data-hf-id="hf-noor" cx="120" cy="120" r="94" fill="none" stroke="#1d1d23" stroke-width="34" /><g data-hf-id="hf-tc90" id="s10-segs" /></svg>
+      <div data-hf-id="hf-w5dj" id="s10-dc"><b data-hf-id="hf-kayn">+$1,208</b><span data-hf-id="hf-cxjn">GROSS WINNERS</span></div>
+      <div data-hf-id="hf-2m30" id="s10-leg"></div>
+    </div>
+
+    <div data-hf-id="hf-uzk7" id="s10-t3" class="s10-t">
+      <div data-hf-id="hf-q0pz" class="s10-lbl">DAILY ROUTINE · PRE-SESSION CHECKLIST</div>
+      <div data-hf-id="hf-v4i6" class="s10-sum"><b data-hf-id="hf-jw4v">24/30</b><span data-hf-id="hf-tonj">DAYS COMPLETED</span></div>
+      <div data-hf-id="hf-t0uc" id="s10-dots"></div>
+    </div>
+
+    <div data-hf-id="hf-yxo8" id="s10-t4" class="s10-t">
+      <div data-hf-id="hf-ql4v" class="s10-lbl">MISSED TRADES</div>
+      <div data-hf-id="hf-nrpv" id="s10-mn">0</div>
+      <div data-hf-id="hf-0f2x" id="s10-mt"><b data-hf-id="hf-q0ff">Setups you saw but didn't take.</b> Logged with the reason, so hesitation becomes a pattern you can fix.</div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      // winners by symbol from data/demo.json bySymbol (positive only)
+      const sy = [["DOGE", 334.05, "#16e07a"], ["XRP", 333.2, "#0fb864"], ["SOL", 283.7, "#0b8a4c"], ["ETH", 200.78, "#f4f2ec"], ["BTC", 56.36, "#f0b90b"]];
+      const tot = sy.reduce((a, s) => a + s[1], 0);
+      const segs = document.querySelector("#s10-segs"), leg = document.querySelector("#s10-leg");
+      let acc = 0;
+      sy.forEach(([n, v, c]) => {
+        const len = (v / tot) * 100;
+        segs.insertAdjacentHTML("beforeend", `<circle class="s10-seg" cx="120" cy="120" r="94" fill="none" stroke="${c}" stroke-width="34" pathLength="100" stroke-dasharray="${(len - 0.8).toFixed(2)} 100" stroke-dashoffset="${(-acc).toFixed(2)}" />`);
+        leg.insertAdjacentHTML("beforeend", `<div class="s10-lg"><i style="background:${c}"></i>${n} <span style="color:#9c9ca6">$${Math.round(v)}</span></div>`);
+        acc += len;
+      });
+      const miss = [3, 8, 14, 19, 23, 27];
+      const dots = document.querySelector("#s10-dots");
+      for (let i = 0; i < 30; i++) dots.insertAdjacentHTML("beforeend", `<div class="s10-d" data-on="${miss.includes(i) ? 0 : 1}"></div>`);
+
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s10-k", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0);
+      tl.fromTo("#s10-h", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 0.05);
+      tl.fromTo(".s10-t", { clipPath: "inset(100% 0% 0% 0% round 22px)", y: 30 }, { clipPath: "inset(0% 0% 0% 0% round 22px)", y: 0, duration: 0.6, stagger: 0.14, ease: "expo.out" }, 0.2);
+      tl.fromTo(".s10-bar", { scaleX: 0 }, { scaleX: 1, duration: 0.9, stagger: 0.12, ease: "expo.out" }, 0.6);
+      tl.fromTo("#s10-segs", { rotation: -90, transformOrigin: "120px 120px" }, { rotation: 0, duration: 1.0, ease: "expo.out" }, 0.75);
+      tl.fromTo(".s10-seg", { opacity: 0 }, { opacity: 1, duration: 0.25, stagger: 0.1 }, 0.75);
+      tl.fromTo(".s10-lg", { opacity: 0, x: 20 }, { opacity: 1, x: 0, duration: 0.35, stagger: 0.08, ease: "power3.out" }, 0.95);
+      tl.fromTo("#s10-dc", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: "back.out(2)" }, 1.2);
+      gsap.utils.toArray(".s10-d").forEach((d, i) => {
+        if (d.dataset.on === "1") tl.fromTo(d, { backgroundColor: "#1d1d23", scale: 0.6 }, { backgroundColor: "#16e07a", scale: 1, duration: 0.25, ease: "back.out(3)" }, 1.0 + i * 0.04);
+      });
+      const mn = { v: 0 }, me = document.querySelector("#s10-mn");
+      tl.to(mn, { v: 6, duration: 0.8, ease: "none", onUpdate: () => { me.textContent = Math.floor(mn.v); } }, 1.3);
+      tl.fromTo("#s10-mt", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 1.6);
+      window.__timelines["s10-analytics"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,83 @@
+<template>
+  <style>
+    @font-face { font-family: "Archivo Black"; src: url("../assets/fonts/ArchivoBlack-400.woff2") format("woff2"); font-display: block; }
+    @font-face { font-family: "Instrument Serif"; font-style: italic; src: url("../assets/fonts/InstrumentSerif-Italic.woff2") format("woff2"); font-display: block; }
+    @font-face { font-family: "JetBrains Mono"; font-weight: 400; src: url("../assets/fonts/JetBrainsMono-400.woff2") format("woff2"); font-display: block; }
+    @font-face { font-family: "JetBrains Mono"; font-weight: 700; src: url("../assets/fonts/JetBrainsMono-700.woff2") format("woff2"); font-display: block; }
+    #root { position: absolute; inset: 0; overflow: hidden; color: #f4f2ec; font-family: "JetBrains Mono", monospace; }
+    #s08-bg { position: absolute; inset: 0; background: #08080a; background-image: radial-gradient(rgba(244, 242, 236, 0.06) 1.5px, transparent 1.5px); background-size: 36px 36px; }
+    #s08-card { position: absolute; left: 160px; top: 230px; width: 960px; height: 690px; border-radius: 26px; background: #101013; border: 1.5px solid #222228; padding: 44px 48px; }
+    #s08-top { display: flex; align-items: center; gap: 22px; }
+    #s08-sym { font: 400 58px/1 "Archivo Black", sans-serif; letter-spacing: -0.02em; }
+    #s08-side { font-size: 16px; letter-spacing: 0.14em; padding: 9px 14px; border-radius: 9px; background: rgba(229, 56, 59, 0.16); color: #ff6b6d; }
+    #s08-pnl { margin-left: auto; font: 400 52px/1 "Archivo Black", sans-serif; color: #16e07a; }
+    #s08-meta { margin-top: 18px; font-size: 15px; letter-spacing: 0.14em; color: #8c8c96; }
+    #s08-stars { margin-top: 18px; font-size: 28px; letter-spacing: 0.2em; color: #3a3a42; }
+    #s08-stars span { display: inline-block; }
+    .s08-lbl { margin-top: 34px; font-size: 14px; letter-spacing: 0.22em; color: #6c6c76; }
+    #s08-note { margin-top: 14px; min-height: 136px; font: italic 400 62px/1.08 "Instrument Serif", serif; }
+    #s08-caret { display: inline-block; width: 3px; height: 54px; margin-left: 4px; background: #16e07a; vertical-align: -6px; }
+    #s08-tags { margin-top: 16px; display: flex; gap: 14px; }
+    .s08-chip { font-size: 18px; padding: 12px 18px; border-radius: 999px; border: 1.5px solid #2c2c34; }
+    .s08-chip.s08-g { background: #16e07a; color: #08080a; border-color: #16e07a; font-weight: 700; }
+    #s08-h { position: absolute; left: 1200px; top: 230px; font: 400 92px/0.95 "Archivo Black", sans-serif; letter-spacing: -0.035em; }
+    #s08-h2 { position: absolute; left: 1204px; top: 330px; font: italic 400 112px/1 "Instrument Serif", serif; color: #16e07a; }
+    #s08-mind { position: absolute; left: 1200px; top: 520px; width: 560px; }
+    #s08-pills { position: relative; margin-top: 16px; display: flex; gap: 10px; }
+    .s08-pill { position: relative; z-index: 1; font-size: 18px; padding: 14px 18px; border-radius: 12px; color: #9c9ca6; }
+    #s08-sel { position: absolute; left: 0; top: 0; height: 100%; border-radius: 12px; background: #f4f2ec; }
+    #s08-shot { position: absolute; left: 1200px; top: 690px; width: 400px; height: 230px; border-radius: 18px; background: #101013; border: 1.5px solid #222228; padding: 18px 20px; }
+    #s08-shot span { font-size: 13px; letter-spacing: 0.12em; color: #8c8c96; }
+  </style>
+  <div data-hf-id="hf-5hv6" id="root" data-composition-id="s08-journal" data-width="1920" data-height="1080">
+    <div data-hf-id="hf-fus1" id="s08-bg" class="clip" data-start="0" data-duration="4" data-track-index="0"></div>
+    <div data-hf-id="hf-ky73" id="s08-card">
+      <div data-hf-id="hf-7gxy" id="s08-top"><div data-hf-id="hf-yf7o" id="s08-sym">XRPUSDT</div><div data-hf-id="hf-g03u" id="s08-side">SHORT</div><div data-hf-id="hf-cwby" id="s08-pnl">+$70.16</div></div>
+      <div data-hf-id="hf-290h" id="s08-meta">OKX · 06 OCT 2026 · 3 EXECUTIONS · PLAYBOOK: RANGE FADE</div>
+      <div data-hf-id="hf-9xd0" id="s08-stars"><span data-hf-id="hf-p4to">★</span><span data-hf-id="hf-mybo">★</span><span data-hf-id="hf-lrel">★</span><span data-hf-id="hf-m5pm">★</span><span data-hf-id="hf-s77v">★</span></div>
+      <div data-hf-id="hf-3707" class="s08-lbl">NOTES</div>
+      <div data-hf-id="hf-os6h" id="s08-note"><span data-hf-id="hf-l2t2" id="s08-typed"></span><span data-hf-id="hf-iprr" id="s08-caret"></span></div>
+      <div data-hf-id="hf-qsyr" class="s08-lbl">TAGS · MISTAKES</div>
+      <div data-hf-id="hf-s4fe" id="s08-tags"><span data-hf-id="hf-sxql" class="s08-chip s08-g">A+ SETUP</span><span data-hf-id="hf-rycn" class="s08-chip">HIGH VOLUME</span><span data-hf-id="hf-wpik" class="s08-chip">PATIENCE</span><span data-hf-id="hf-1lhj" class="s08-chip">MISTAKES: NONE ✓</span></div>
+    </div>
+
+    <div data-hf-id="hf-zdkj" id="s08-h">Capture</div>
+    <div data-hf-id="hf-s1o6" id="s08-h2">the why.</div>
+    <div data-hf-id="hf-11vl" id="s08-mind">
+      <div data-hf-id="hf-xqou" class="s08-lbl" style="margin:0">MINDSET</div>
+      <div data-hf-id="hf-toqj" id="s08-pills"><div data-hf-id="hf-ljk3" id="s08-sel"></div><span data-hf-id="hf-6ibn" class="s08-pill">CALM</span><span data-hf-id="hf-c821" class="s08-pill">FOCUSED</span><span data-hf-id="hf-guur" class="s08-pill">FOMO</span><span data-hf-id="hf-l5hi" class="s08-pill">TILTED</span></div>
+    </div>
+    <div data-hf-id="hf-t8c9" id="s08-shot">
+      <span data-hf-id="hf-uapg">ATTACHMENT · XRPUSDT_15M.PNG</span>
+      <svg data-hf-id="hf-ht5e" width="360" height="170" viewBox="0 0 360 170">
+        <polyline data-hf-id="hf-a6lj" points="0,40 40,52 80,38 120,70 160,62 200,96 240,88 280,126 320,118 360,140" fill="none" stroke="#ff6b6d" stroke-width="3" />
+        <line data-hf-id="hf-3f5y" x1="0" y1="40" x2="360" y2="40" stroke="#f4f2ec" stroke-dasharray="6 6" opacity="0.4" />
+        <circle data-hf-id="hf-vrgq" cx="40" cy="52" r="8" fill="none" stroke="#16e07a" stroke-width="3" />
+      </svg>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      const full = "A+ setup, volume confirmed. Repeat this pattern.";
+      const typed = document.querySelector("#s08-typed");
+      const ty = { n: 0 };
+      tl.fromTo("#s08-card", { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }, 0);
+      tl.fromTo("#s08-h", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.5, ease: "expo.out" }, 0.1);
+      tl.fromTo("#s08-h2", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.6, ease: "expo.out" }, 0.4);
+      tl.fromTo("#s08-stars span:nth-child(-n+3)", { color: "#3a3a42" }, { color: "#f0b90b", duration: 0.15, stagger: 0.1 }, 0.35);
+      tl.to(ty, { n: full.length, duration: 1.7, ease: "none", onUpdate: () => { typed.textContent = full.slice(0, Math.round(ty.n)); } }, 0.45);
+      [2.3, 2.6, 2.9, 3.2, 3.5].forEach((t, i) => tl.set("#s08-caret", { opacity: i % 2 ? 1 : 0 }, t));
+      tl.fromTo(".s08-chip", { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, stagger: 0.12, ease: "back.out(2.6)" }, 2.1);
+      tl.fromTo("#s08-mind", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.8);
+      // selector glides from CALM to FOCUSED
+      const pills = gsap.utils.toArray(".s08-pill");
+      // fixed metrics (18px mono ≈ 10.8px/char + 36px padding): measuring before fonts load is unreliable
+      tl.fromTo("#s08-sel", { x: 0, width: 79 }, { x: 89, width: 112, duration: 0.5, ease: "expo.inOut" }, 1.6);
+      tl.fromTo(pills[0], { color: "#08080a" }, { color: "#9c9ca6", duration: 0.2 }, 1.7);
+      tl.fromTo(pills[1], { color: "#9c9ca6" }, { color: "#08080a", duration: 0.2, immediateRender: false }, 1.9);
+      tl.fromTo("#s08-shot", { opacity: 0, y: 60, rotation: 6 }, { opacity: 1, y: 0, rotation: -2, duration: 0.6, ease: "back.out(1.5)" }, 2.6);
+      window.__timelines["s08-journal"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,92 @@
+<template>
+  <style>
+    @font-face { font-family: "Archivo Black"; src: url("../assets/fonts/ArchivoBlack-400.woff2") format("woff2"); font-display: block; }
+    @font-face { font-family: "Instrument Serif"; font-style: italic; src: url("../assets/fonts/InstrumentSerif-Italic.woff2") format("woff2"); font-display: block; }
+    @font-face { font-family: "JetBrains Mono"; font-weight: 400; src: url("../assets/fonts/JetBrainsMono-400.woff2") format("woff2"); font-display: block; }
+    @font-face { font-family: "JetBrains Mono"; font-weight: 700; src: url("../assets/fonts/JetBrainsMono-700.woff2") format("woff2"); font-display: block; }
+    #root { position: absolute; inset: 0; overflow: hidden; color: #f4f2ec; font-family: "JetBrains Mono", monospace; }
+    #s05-bg { position: absolute; inset: 0; background: radial-gradient(900px 600px at 900px 640px, #0f1a14 0%, #08080a 70%); }
+    #s05-h1 { position: absolute; left: 160px; top: 150px; font: 400 84px/1 "Archivo Black", sans-serif; letter-spacing: -0.03em; }
+    #s05-h2 { position: absolute; left: 164px; top: 238px; font: italic 400 100px/1 "Instrument Serif", serif; color: #16e07a; }
+    #s05-wires { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    .s05-ex { position: absolute; left: 160px; width: 300px; height: 84px; border-radius: 16px; background: #101013; border: 1.5px solid #222228; display: flex; align-items: center; gap: 18px; padding: 0 24px; }
+    .s05-ex i { width: 16px; height: 16px; border-radius: 50%; display: block; }
+    .s05-ex b { font-weight: 700; font-size: 26px; letter-spacing: 0.08em; }
+    .s05-ex small { display: block; font-size: 13px; color: #9c9ca6; letter-spacing: 0.12em; margin-top: 6px; }
+    #s05-node { position: absolute; left: 820px; top: 560px; width: 160px; height: 160px; border-radius: 34px; background: #000; border: 2px solid #16e07a; overflow: hidden; box-shadow: 0 0 80px rgba(22, 224, 122, 0.35); }
+    #s05-node img { position: absolute; left: -54px; top: -25px; width: 251px; height: 251px; }
+    #s05-panel { position: absolute; left: 1100px; top: 380px; width: 660px; height: 560px; border-radius: 22px; background: #101013; border: 1.5px solid #222228; overflow: hidden; }
+    #s05-ph { display: flex; justify-content: space-between; padding: 26px 30px; border-bottom: 1px solid #222228; font-size: 16px; letter-spacing: 0.18em; color: #9c9ca6; }
+    #s05-ph em { font-style: normal; color: #16e07a; }
+    .s05-row { display: grid; grid-template-columns: 1fr 120px 150px; align-items: center; height: 74px; padding: 0 30px; border-bottom: 1px solid #1b1b20; font-size: 22px; }
+    .s05-row b { font-weight: 700; }
+    .s05-row small { display: block; font-size: 12px; color: #9c9ca6; letter-spacing: 0.14em; margin-top: 5px; }
+    .s05-side { justify-self: start; font-size: 14px; letter-spacing: 0.12em; padding: 7px 12px; border-radius: 8px; }
+    .s05-long { background: rgba(22, 224, 122, 0.14); color: #16e07a; }
+    .s05-short { background: rgba(229, 56, 59, 0.16); color: #ff6b6d; }
+    .s05-pnl { text-align: right; font-weight: 700; }
+    .s05-up { color: #16e07a; }
+    .s05-dn { color: #ff6b6d; }
+    #s05-foot { position: absolute; left: 1100px; top: 962px; width: 660px; font-size: 16px; letter-spacing: 0.14em; color: #9c9ca6; text-align: right; }
+    #s05-foot b { color: #f4f2ec; }
+  </style>
+  <div data-hf-id="hf-jd4p" id="root" data-composition-id="s05-sync" data-width="1920" data-height="1080">
+    <div data-hf-id="hf-n1r2" id="s05-bg" class="clip" data-start="0" data-duration="4" data-track-index="0"></div>
+    <div data-hf-id="hf-3n5l" id="s05-h1">Sync every trade.</div>
+    <div data-hf-id="hf-ygjl" id="s05-h2">automatically.</div>
+
+    <svg data-hf-id="hf-5rub" id="s05-wires" viewBox="0 0 1920 1080">
+      <g data-hf-id="hf-ezj9" fill="none" stroke="#2c2c34" stroke-width="3">
+        <path data-hf-id="hf-ebze" id="s05-w1" pathLength="1" d="M460 470 C640 470 640 640 820 640" />
+        <path data-hf-id="hf-ozti" id="s05-w2" pathLength="1" d="M460 640 L820 640" />
+        <path data-hf-id="hf-ji0c" id="s05-w3" pathLength="1" d="M460 810 C640 810 640 640 820 640" />
+        <path data-hf-id="hf-sw7j" id="s05-w4" pathLength="1" d="M980 640 L1100 640" />
+      </g>
+      <g data-hf-id="hf-j4mg" fill="none" stroke="#16e07a" stroke-width="5" stroke-linecap="round">
+        <path data-hf-id="hf-7j46" id="s05-c1" pathLength="1" d="M460 470 C640 470 640 640 820 640" />
+        <path data-hf-id="hf-bgoq" id="s05-c2" pathLength="1" d="M460 640 L820 640" />
+        <path data-hf-id="hf-vtf4" id="s05-c3" pathLength="1" d="M460 810 C640 810 640 640 820 640" />
+        <path data-hf-id="hf-p22j" id="s05-c4" pathLength="1" d="M980 640 L1100 640" />
+      </g>
+    </svg>
+
+    <div data-hf-id="hf-r1dy" id="s05-e1" class="s05-ex" style="top:428px"><i data-hf-id="hf-6d77" style="background:#f0b90b"></i><div data-hf-id="hf-yeow"><b data-hf-id="hf-3bsh">BINANCE</b><small data-hf-id="hf-0m9c">API · READ-ONLY</small></div></div>
+    <div data-hf-id="hf-krf1" id="s05-e2" class="s05-ex" style="top:598px"><i data-hf-id="hf-27xk" style="background:#f7a600"></i><div data-hf-id="hf-y7yw"><b data-hf-id="hf-wgf3">BYBIT</b><small data-hf-id="hf-93t4">API · READ-ONLY</small></div></div>
+    <div data-hf-id="hf-211z" id="s05-e3" class="s05-ex" style="top:768px"><i data-hf-id="hf-qrzm" style="background:#f4f2ec"></i><div data-hf-id="hf-x11t"><b data-hf-id="hf-pq9h">OKX</b><small data-hf-id="hf-7ww1">API · READ-ONLY</small></div></div>
+    <div data-hf-id="hf-6iga" id="s05-node"><img data-hf-id="hf-zn8b" src="../assets/logo.png" alt=""></div>
+
+    <div data-hf-id="hf-mo60" id="s05-panel">
+      <div data-hf-id="hf-sifa" id="s05-ph"><span data-hf-id="hf-at9e">TRADES</span><em data-hf-id="hf-y1u5">● LIVE SYNC</em></div>
+      <div data-hf-id="hf-kztl" class="s05-row"><div data-hf-id="hf-xfcu"><b data-hf-id="hf-yci8">ETHUSDT</b><small data-hf-id="hf-xqkc">BYBIT · 10 OCT</small></div><span data-hf-id="hf-f5pi" class="s05-side s05-long">LONG</span><span data-hf-id="hf-7oe8" class="s05-pnl s05-up">+$22.92</span></div>
+      <div data-hf-id="hf-ww8d" class="s05-row"><div data-hf-id="hf-w8fr"><b data-hf-id="hf-ynb9">BNBUSDT</b><small data-hf-id="hf-8yyk">BINANCE · 09 OCT</small></div><span data-hf-id="hf-iy0y" class="s05-side s05-short">SHORT</span><span data-hf-id="hf-xewy" class="s05-pnl s05-dn">−$123.45</span></div>
+      <div data-hf-id="hf-y35g" class="s05-row"><div data-hf-id="hf-wmqs"><b data-hf-id="hf-bw2l">SOLUSDT</b><small data-hf-id="hf-h8ej">OKX · 08 OCT</small></div><span data-hf-id="hf-hfsa" class="s05-side s05-long">LONG</span><span data-hf-id="hf-ku7f" class="s05-pnl s05-up">+$146.98</span></div>
+      <div data-hf-id="hf-xouf" class="s05-row"><div data-hf-id="hf-vftp"><b data-hf-id="hf-1hw9">BNBUSDT</b><small data-hf-id="hf-vh3j">BINANCE · 08 OCT</small></div><span data-hf-id="hf-k7qe" class="s05-side s05-short">SHORT</span><span data-hf-id="hf-26bv" class="s05-pnl s05-up">+$108.27</span></div>
+      <div data-hf-id="hf-yvri" class="s05-row"><div data-hf-id="hf-vu4q"><b data-hf-id="hf-pcy4">BTCUSDT</b><small data-hf-id="hf-8hpj">BYBIT · 06 OCT</small></div><span data-hf-id="hf-km1f" class="s05-side s05-short">SHORT</span><span data-hf-id="hf-kr7g" class="s05-pnl s05-up">+$37.50</span></div>
+      <div data-hf-id="hf-yhgh" class="s05-row"><div data-hf-id="hf-1043"><b data-hf-id="hf-6o7l">XRPUSDT</b><small data-hf-id="hf-psbt">OKX · 06 OCT</small></div><span data-hf-id="hf-l0cg" class="s05-side s05-short">SHORT</span><span data-hf-id="hf-lbzt" class="s05-pnl s05-up">+$70.16</span></div>
+    </div>
+    <div data-hf-id="hf-4avw" id="s05-foot"><b data-hf-id="hf-wml4">58</b> TRADES IMPORTED · <b data-hf-id="hf-sqbz">0</b> TYPED BY HAND</div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s05-node", { scale: 0.2, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.6, ease: "back.out(1.8)" }, 0);
+      tl.fromTo("#s05-h1", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 0.05);
+      tl.fromTo("#s05-h2", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.6, ease: "expo.out" }, 0.35);
+      tl.fromTo(".s05-ex", { x: -80, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5, stagger: 0.12, ease: "expo.out" }, 0.25);
+      ["#s05-w1", "#s05-w2", "#s05-w3", "#s05-w4"].forEach((w, i) => {
+        tl.fromTo(w, { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.45, ease: "power2.inOut", immediateRender: true }, 0.55 + i * 0.1);
+      });
+      // data comets travel along each wire (finite repeats)
+      ["#s05-c1", "#s05-c2", "#s05-c3", "#s05-c4"].forEach((c, i) => {
+        tl.fromTo(c, { strokeDasharray: "0.12 1.2", strokeDashoffset: 0.12 },
+          { strokeDashoffset: -1.08, duration: 0.55, ease: "power1.in", repeat: 4, repeatDelay: 0.05, immediateRender: true }, 1.0 + (i % 3) * 0.12 + (i === 3 ? 0.3 : 0));
+      });
+      tl.fromTo("#s05-panel", { x: 60, opacity: 0 }, { x: 0, opacity: 1, duration: 0.6, ease: "expo.out" }, 0.7);
+      tl.fromTo(".s05-row", { y: 40, opacity: 0, backgroundColor: "rgba(22,224,122,0.18)" },
+        { y: 0, opacity: 1, backgroundColor: "rgba(22,224,122,0)", duration: 0.5, stagger: 0.3, ease: "expo.out" }, 1.25);
+      tl.fromTo("#s05-node", { boxShadow: "0 0 80px rgba(22,224,122,0.35)" }, { boxShadow: "0 0 140px rgba(22,224,122,0.7)", duration: 0.25, yoyo: true, repeat: 5, ease: "sine.inOut", immediateRender: false }, 1.2);
+      tl.fromTo("#s05-foot", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 3.2);
+      window.__timelines["s05-sync"] = tl;
+    })();
+  </script>
+</template>

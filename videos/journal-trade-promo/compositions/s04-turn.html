@@ -1,0 +1,38 @@
+<template>
+  <style>
+    @font-face { font-family: "Archivo Black"; src: url("../assets/fonts/ArchivoBlack-400.woff2") format("woff2"); font-display: block; }
+    @font-face { font-family: "JetBrains Mono"; font-weight: 400; src: url("../assets/fonts/JetBrainsMono-400.woff2") format("woff2"); font-display: block; }
+    #root { position: absolute; inset: 0; overflow: hidden; color: #08080a; }
+    #s04-bg { position: absolute; inset: 0; background: #d4ff3a; }
+    .s04-row { position: absolute; left: 0; right: 0; text-align: center; font: 400 270px/1 "Archivo Black", sans-serif; letter-spacing: -0.04em; }
+    .s04-row span { display: inline-block; }
+    #s04-r1 { top: 170px; }
+    #s04-r2 { top: 450px; }
+    #s04-sub { position: absolute; left: 0; right: 0; top: 800px; text-align: center; font: 400 20px/1 "JetBrains Mono", monospace; letter-spacing: 0.3em; }
+    #s04-flash { position: absolute; inset: 0; background: #fff; }
+    #s04-iris { position: absolute; left: 910px; top: 490px; width: 100px; height: 100px; border-radius: 50%; background: #08080a; }
+    #s04-dot { position: absolute; left: 940px; top: 520px; width: 40px; height: 40px; border-radius: 50%; background: #16e07a; box-shadow: 0 0 60px 10px rgba(22, 224, 122, 0.5); }
+  </style>
+  <div data-hf-id="hf-80qo" id="root" data-composition-id="s04-turn" data-width="1920" data-height="1080">
+    <div data-hf-id="hf-3x47" id="s04-bg" class="clip" data-start="0" data-duration="2" data-track-index="0"></div>
+    <div data-hf-id="hf-jvsp" id="s04-r1" class="s04-row"><span data-hf-id="hf-gtkt">N</span><span data-hf-id="hf-h7vu">O</span><span data-hf-id="hf-efqn">T</span></div>
+    <div data-hf-id="hf-q1ii" id="s04-r2" class="s04-row"><span data-hf-id="hf-ms68">A</span><span data-hf-id="hf-hbkh">N</span><span data-hf-id="hf-d8tk">Y</span><span data-hf-id="hf-i0hw">M</span><span data-hf-id="hf-mgvi">O</span><span data-hf-id="hf-f8cp">R</span><span data-hf-id="hf-l6y4">E</span><span data-hf-id="hf-iyzh">.</span></div>
+    <div data-hf-id="hf-aq3r" id="s04-sub">→ THERE'S A BETTER WAY</div>
+    <div data-hf-id="hf-no11" id="s04-flash"></div>
+    <div data-hf-id="hf-abjk" id="s04-iris"></div>
+    <div data-hf-id="hf-2r52" id="s04-dot"></div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s04-flash", { opacity: 1 }, { opacity: 0, duration: 0.3, ease: "power2.out" }, 0);
+      tl.fromTo("#s04-r1 span", { scale: 2.6, opacity: 0, y: -60 }, { scale: 1, opacity: 1, y: 0, duration: 0.32, stagger: 0.06, ease: "expo.out" }, 0.02);
+      tl.fromTo("#s04-r2 span", { scale: 2.6, opacity: 0, y: -60 }, { scale: 1, opacity: 1, y: 0, duration: 0.32, stagger: 0.045, ease: "expo.out" }, 0.22);
+      tl.fromTo("#s04-sub", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 0.7);
+      // iris to black carries the (now green) dot into the product
+      tl.fromTo("#s04-iris", { scale: 0 }, { scale: 24, duration: 0.6, ease: "expo.in" }, 1.35);
+      tl.fromTo("#s04-dot", { scale: 0 }, { scale: 1, duration: 0.35, ease: "back.out(2.5)" }, 1.6);
+      window.__timelines["s04-turn"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,76 @@
+<template>
+  <style>
+    @font-face { font-family: "Instrument Serif"; font-style: italic; src: url("../assets/fonts/InstrumentSerif-Italic.woff2") format("woff2"); font-display: block; }
+    @font-face { font-family: "JetBrains Mono"; font-weight: 400; src: url("../assets/fonts/JetBrainsMono-400.woff2") format("woff2"); font-display: block; }
+    #root { position: absolute; inset: 0; overflow: hidden; color: #f4f2ec; }
+    #s12-bg { position: absolute; inset: 0; background: #000; }
+    #s12-glow { position: absolute; left: 560px; top: 60px; width: 800px; height: 640px; background: radial-gradient(closest-side, rgba(22, 224, 122, 0.22), rgba(22, 224, 122, 0)); }
+    #s12-stage { position: absolute; left: 582px; top: 110px; width: 1254px; height: 1254px; transform-origin: 0 0; }
+    .s12-l { position: absolute; inset: 0; }
+    .s12-l img { position: absolute; left: 0; top: 0; width: 1254px; height: 1254px; }
+    #s12-ov { position: absolute; inset: 0; background: #000; clip-path: polygon(450px 335px, 955px 335px, 955px 590px, 825px 590px, 825px 730px, 450px 730px); }
+    #s12-parts { position: absolute; left: 1143px; top: 373px; width: 0; height: 0; }
+    .s12-p { position: absolute; left: -5px; top: -5px; width: 10px; height: 10px; border-radius: 50%; }
+    #s12-tag { position: absolute; left: 0; right: 0; top: 760px; text-align: center; font: italic 400 64px/1 "Instrument Serif", serif; overflow: hidden; padding-bottom: 0.1em; }
+    #s12-tag span { display: inline-block; }
+    #s12-meta { position: absolute; left: 0; right: 0; top: 860px; text-align: center; font: 400 18px/1 "JetBrains Mono", monospace; letter-spacing: 0.3em; color: #9c9ca6; }
+  </style>
+  <div data-hf-id="hf-vhed" id="root" data-composition-id="s12-outro" data-width="1920" data-height="1080">
+    <div data-hf-id="hf-tir7" id="s12-bg" class="clip" data-start="0" data-duration="5" data-track-index="0"></div>
+    <div data-hf-id="hf-4g29" id="s12-glow"></div>
+    <div data-hf-id="hf-7wl4" id="s12-stage">
+      <div data-hf-id="hf-jbgj" id="s12-wb" class="s12-l"><img data-hf-id="hf-zn8b" src="../assets/logo.png" alt=""><div data-hf-id="hf-r4it" id="s12-ov"></div></div>
+      <div data-hf-id="hf-j9dz" id="s12-c1" class="s12-l s12-cw"><img data-hf-id="hf-7p97" src="../assets/logo.png" alt=""></div>
+      <div data-hf-id="hf-8dwc" id="s12-c2" class="s12-l s12-cw"><img data-hf-id="hf-7ay6" src="../assets/logo.png" alt=""></div>
+      <div data-hf-id="hf-95k5" id="s12-c3" class="s12-l s12-cw"><img data-hf-id="hf-6wn5" src="../assets/logo.png" alt=""></div>
+      <div data-hf-id="hf-rx9u" id="s12-c4" class="s12-l s12-cw"><img data-hf-id="hf-6ic4" src="../assets/logo.png" alt=""></div>
+      <div data-hf-id="hf-vvdv" id="s12-c5" class="s12-l s12-cw"><img data-hf-id="hf-6413" src="../assets/logo.png" alt=""></div>
+      <div data-hf-id="hf-m28l" id="s12-ar" class="s12-l"><img data-hf-id="hf-5pq2" src="../assets/logo.png" alt=""></div>
+      <div data-hf-id="hf-rvuz" id="s12-wj" class="s12-l"><img data-hf-id="hf-5bf1" src="../assets/logo.png" alt=""></div>
+      <div data-hf-id="hf-dqfp" id="s12-wt" class="s12-l"><img data-hf-id="hf-ba0g" src="../assets/logo.png" alt=""></div>
+      <div data-hf-id="hf-q38z" id="s12-full" class="s12-l"><img data-hf-id="hf-avpf" src="../assets/logo.png" alt=""></div>
+    </div>
+    <div data-hf-id="hf-4mss" id="s12-parts"></div>
+    <div data-hf-id="hf-zqfu" id="s12-tag"><span data-hf-id="hf-sq43">Your trading journal, finally organised.</span></div>
+    <div data-hf-id="hf-fv00" id="s12-meta">SELF-HOSTED · BINANCE · BYBIT · OKX</div>
+  </div>
+  <script>
+    (() => {
+      // regions measured on the 1254px source logo: [left, top, right, bottom]
+      const N = 1254;
+      const rect = (l, t, r, b) => `inset(${t}px ${N - r}px ${N - b}px ${l}px)`;
+      const candles = [[452, 505, 518, 676], [529, 422, 596, 651], [614, 444, 679, 629], [696, 409, 761, 591], [776, 339, 843, 536]];
+      const cImgs = document.querySelectorAll(".s12-cw img");
+      candles.forEach((c, i) => { cImgs[i].style.clipPath = rect(...c); });
+      document.querySelector("#s12-ar img").style.clipPath = "polygon(460px 692px, 560px 668px, 650px 636px, 730px 594px, 780px 568px, 845px 540px, 845px 420px, 950px 420px, 950px 532px, 870px 552px, 780px 622px, 650px 688px, 460px 728px)";
+      document.querySelector("#s12-wj img").style.clipPath = rect(140, 870, 742, 1045);
+      document.querySelector("#s12-wt img").style.clipPath = rect(742, 870, 1120, 1045);
+
+      const parts = document.querySelector("#s12-parts");
+      for (let i = 0; i < 22; i++) parts.insertAdjacentHTML("beforeend", `<div class="s12-p" style="background:${i % 3 ? "#16e07a" : "#f4f2ec"}"></div>`);
+
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s12-stage", { scale: 0.55, x: 31, y: 31 }, { scale: 0.6, x: 0, y: 0, duration: 1.4, ease: "expo.out" }, 0);
+      tl.fromTo("#s12-wb", { clipPath: "inset(855px 0px 0px 0px)" }, { clipPath: "inset(0px 0px 0px 0px)", duration: 0.65, ease: "expo.out" }, 0.05);
+      gsap.utils.toArray(".s12-cw").forEach((c, i) => {
+        const [, top, , bot] = candles[i];
+        tl.fromTo(c, { clipPath: `inset(${bot + 4}px 0px 0px 0px)`, y: 24 }, { clipPath: `inset(${top - 14}px 0px 0px 0px)`, y: 0, duration: 0.45, ease: "back.out(1.8)" }, 0.45 + i * 0.1);
+      });
+      tl.fromTo("#s12-ar", { clipPath: "inset(0px 799px 0px 0px)" }, { clipPath: "inset(0px 290px 0px 0px)", duration: 0.45, ease: "power3.inOut" }, 1.0);
+      tl.fromTo("#s12-glow", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 1.0, ease: "expo.out" }, 1.2);
+      gsap.utils.toArray(".s12-p").forEach((p, i) => {
+        const a = (i / 22) * Math.PI * 2 + (i % 2 ? 0.2 : -0.1), dist = 90 + ((i * 47) % 150);
+        tl.fromTo(p, { x: 0, y: 0, scale: 1 }, { x: Math.cos(a) * dist, y: Math.sin(a) * dist, scale: 0.2, duration: 0.9, ease: "expo.out", immediateRender: false }, 1.38);
+        tl.fromTo(p, { opacity: 0 }, { opacity: 1, duration: 0.01 }, 1.38);
+        tl.to(p, { opacity: 0, duration: 0.8, ease: "power2.in" }, 1.48);
+      });
+      tl.fromTo("#s12-wj", { clipPath: "inset(0px 1254px 0px 0px)", y: 20 }, { clipPath: "inset(0px 0px 0px 0px)", y: 0, duration: 0.55, ease: "expo.out" }, 1.45);
+      tl.fromTo("#s12-wt", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "back.out(2)" }, 1.7);
+      tl.fromTo("#s12-full", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "none" }, 2.1);
+      tl.fromTo("#s12-tag span", { yPercent: 110 }, { yPercent: 0, duration: 0.6, ease: "expo.out" }, 2.2);
+      tl.fromTo("#s12-meta", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.7, ease: "expo.out" }, 2.5);
+      tl.to("#s12-stage", { scale: 0.612, x: -7, y: -4, duration: 2.6, ease: "sine.inOut" }, 2.4);
+      window.__timelines["s12-outro"] = tl;
+    })();
+  </script>
+</template>

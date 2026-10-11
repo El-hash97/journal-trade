@@ -1,0 +1,56 @@
+<template>
+  <style>
+    @font-face { font-family: "Archivo Black"; src: url("../assets/fonts/ArchivoBlack-400.woff2") format("woff2"); font-display: block; }
+    @font-face { font-family: "Instrument Serif"; font-style: italic; src: url("../assets/fonts/InstrumentSerif-Italic.woff2") format("woff2"); font-display: block; }
+    @font-face { font-family: "JetBrains Mono"; font-weight: 400; src: url("../assets/fonts/JetBrainsMono-400.woff2") format("woff2"); font-display: block; }
+    #root { position: absolute; inset: 0; overflow: hidden; color: #f4f2ec; }
+    #s01-bg { position: absolute; inset: 0; background: #08080a; }
+    #s01-halo { position: absolute; left: 660px; top: 90px; width: 600px; height: 600px; border-radius: 50%; border: 1px dashed rgba(244, 242, 236, 0.14); }
+    #s01-ring { position: absolute; left: 810px; top: 240px; width: 300px; height: 300px; border-radius: 50%; border: 1.5px solid rgba(244, 242, 236, 0.4); }
+    #s01-dot { position: absolute; left: 940px; top: 370px; width: 40px; height: 40px; border-radius: 50%; background: #e5383b; }
+    .s01-tag { position: absolute; font: 400 16px/1 "JetBrains Mono", monospace; letter-spacing: 0.16em; color: rgba(244, 242, 236, 0.6); }
+    #s01-t1 { left: 1150px; top: 270px; }
+    #s01-t2 { left: 1150px; top: 492px; }
+    #s01-t3 { left: 640px; top: 380px; text-align: right; width: 140px; }
+    #s01-l1 { position: absolute; left: 0; right: 0; top: 640px; text-align: center; font: 400 78px/1.1 "Archivo Black", sans-serif; letter-spacing: -0.02em; }
+    .s01-w { display: inline-block; overflow: hidden; vertical-align: top; padding: 0 0.12em 0.08em; }
+    .s01-w > span { display: inline-block; }
+    #s01-l2 { position: absolute; left: 0; right: 0; top: 760px; text-align: center; font: italic 400 116px/1 "Instrument Serif", serif; color: #e5383b; }
+  </style>
+  <div data-hf-id="hf-hwjl" id="root" data-composition-id="s01-hook" data-width="1920" data-height="1080">
+    <div data-hf-id="hf-d10d" id="s01-bg" class="clip" data-start="0" data-duration="3" data-track-index="0"></div>
+    <div data-hf-id="hf-tlkg" id="s01-halo"></div>
+    <div data-hf-id="hf-x1o4" id="s01-ring"></div>
+    <div data-hf-id="hf-67x3" id="s01-dot"></div>
+    <div data-hf-id="hf-wvp2" id="s01-t1" class="s01-tag">ENTRY — ?</div>
+    <div data-hf-id="hf-e6tn" id="s01-t2" class="s01-tag">EXIT — ?</div>
+    <div data-hf-id="hf-63ja" id="s01-t3" class="s01-tag">WHY — ?</div>
+    <div data-hf-id="hf-iaov" id="s01-l1">
+      <span data-hf-id="hf-qpbd" class="s01-w"><span data-hf-id="hf-uhsw">Every</span></span><span data-hf-id="hf-x6e5" class="s01-w"><span data-hf-id="hf-mkz9">trader</span></span><span data-hf-id="hf-ydb8" class="s01-w"><span data-hf-id="hf-6ahx">keeps</span></span><span data-hf-id="hf-xz07" class="s01-w"><span data-hf-id="hf-zhz4">a</span></span><span data-hf-id="hf-z5xa" class="s01-w"><span data-hf-id="hf-owd2">journal.</span></span>
+    </div>
+    <div data-hf-id="hf-osk0" id="s01-l2">…until they don't.</div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s01-dot", { scale: 0 }, { scale: 1, duration: 0.45, ease: "back.out(2.4)" }, 0.05);
+      tl.fromTo("#s01-ring", { scale: 0.55, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.7, ease: "expo.out" }, 0.1);
+      tl.fromTo("#s01-halo", { scale: 0.8, opacity: 0, rotation: -30 }, { scale: 1, opacity: 1, rotation: 0, duration: 1.2, ease: "expo.out" }, 0.15);
+      tl.to("#s01-halo", { rotation: 40, duration: 1.6, ease: "none" }, 1.35);
+      // heartbeat on the beat (120 BPM)
+      [0.5, 1.0, 1.5, 2.0].forEach((t) => {
+        tl.to("#s01-dot", { scale: 1.35, duration: 0.12, ease: "power2.out" }, t);
+        tl.to("#s01-dot", { scale: 1, duration: 0.3, ease: "power2.inOut" }, t + 0.12);
+      });
+      tl.fromTo(".s01-tag", { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.4, stagger: 0.12, ease: "power3.out" }, 0.55);
+      tl.fromTo(".s01-w > span", { yPercent: 110 }, { yPercent: 0, duration: 0.55, stagger: 0.08, ease: "expo.out" }, 0.35);
+      tl.to("#s01-l1", { opacity: 0.35, duration: 0.4, ease: "power2.out" }, 1.7);
+      tl.fromTo("#s01-l2", { clipPath: "inset(0 100% 0 0)", y: 18 }, { clipPath: "inset(0 0% 0 0)", y: 0, duration: 0.6, ease: "expo.out" }, 1.8);
+      tl.to(".s01-tag", { opacity: 0.15, duration: 0.3 }, 1.9);
+      // anticipation: the dot swells before the cut into chaos
+      tl.to("#s01-ring", { scale: 1.25, opacity: 0, duration: 0.45, ease: "power2.in" }, 2.5);
+      tl.to("#s01-dot", { scale: 2.2, duration: 0.45, ease: "power3.in" }, 2.5);
+      window.__timelines["s01-hook"] = tl;
+    })();
+  </script>
+</template>
