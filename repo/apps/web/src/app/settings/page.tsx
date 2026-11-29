@@ -9,7 +9,9 @@ import {
   Globe,
   SlidersHorizontal,
   Sparkles,
+  Trash2,
 } from "lucide-react";
+import { postJson } from "@/lib/use-api";
 import { JournalDefaultSettings } from "@/components/journal-default-settings";
 import { ContractMultiplierSettings, TimeZoneSettings } from "@/components/journal-settings";
 import { MarketDataSettings } from "@/components/market-data-settings";
@@ -67,6 +69,51 @@ function sectionForHash(hash: string): Section {
   if (id === "market-csv") return "market-data";
   if (id === "contract-multipliers" || id === "journal-defaults") return "trading";
   return sections.find((section) => section.id === id)?.id ?? "general";
+}
+
+// Journal-Trade: wipe demo/dummy records to start journaling for real.
+function ResetDataCard() {
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const reset = async () => {
+    const answer = window.prompt(
+      "This permanently deletes ALL accounts, trades, journal entries, notes, playbooks, progress and missed trades. Settings and API keys are kept.\n\nType RESET to confirm.",
+    );
+    if (answer?.trim() !== "RESET") return;
+    setBusy(true);
+    setError(null);
+    try {
+      await postJson("/api/reset", { confirm: "RESET" });
+      window.location.href = "/";
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Reset failed.");
+      setBusy(false);
+    }
+  };
+  return (
+    <Card className="border-destructive/40">
+      <CardHeader>
+        <CardTitle>Reset journal data</CardTitle>
+      </CardHeader>
+      <CardContent className="space-y-4">
+        <p className="text-sm text-muted-foreground">
+          Remove all demo or dummy data and start fresh. Deletes every account, trade, journal
+          entry, note, playbook, progress routine and missed trade. Settings, API keys and
+          market-data connections are kept. Download a backup under Data &amp; backups first if
+          you might need it.
+        </p>
+        <Button variant="destructive" onClick={reset} disabled={busy}>
+          <Trash2 aria-hidden="true" />
+          {busy ? "Resetting…" : "Reset all data"}
+        </Button>
+        {error && (
+          <p role="alert" className="text-sm text-destructive">
+            {error}
+          </p>
+        )}
+      </CardContent>
+    </Card>
+  );
 }
 
 export default function SettingsPage() {
@@ -166,7 +213,12 @@ function Settings() {
                 <p className="text-sm text-muted-foreground">{description}</p>
               </div>
               <div className="space-y-4">
-                {id === "general" && <TimeZoneSettings />}
+                {id === "general" && (
+                  <>
+                    <TimeZoneSettings />
+                    <ResetDataCard />
+                  </>
+                )}
                 {id === "trading" && (
                   <>
                     <ContractMultiplierSettings />
