@@ -11,7 +11,10 @@ export class PriceError extends Error {}
 
 export async function fetchPrices(symbols: string[]): Promise<Record<string, LivePrice>> {
   const key = process.env.COINGECKO_API_KEY?.trim();
-  if (!key) throw new PriceError("Add COINGECKO_API_KEY to apps/web/.env.local and restart.");
+  if (!key)
+    throw new PriceError(
+      "Set COINGECKO_API_KEY (apps/web/.env.local locally, or the host's environment variables) and restart.",
+    );
   const list = [...new Set(symbols)].sort().join(",");
   const hit = cache.get(list);
   if (hit && Date.now() - hit.at < PRICE_REFRESH_MS) return hit.prices;
