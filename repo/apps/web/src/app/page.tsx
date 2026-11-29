@@ -36,6 +36,8 @@ import { AddTradeDialog } from "@/components/add-trade-dialog";
 import { DashboardLayout } from "@/components/dashboard-layout";
 import { MonetaryValue } from "@/components/privacy";
 import { Pnl } from "@/components/pnl";
+import { fmtPrice, PriceTicker, useLivePrices } from "@/components/price-ticker";
+import { baseAsset, TICKER_SYMBOLS, unrealizedPnl, type LivePrice } from "@/lib/live-prices";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -95,16 +97,22 @@ export default function DashboardPage() {
 function Dashboard() {
   const { query } = useFilters();
   const { data, loading, error, refresh } = useApi<StatsPayload>(`/api/stats?${query}`);
+  const live = useLivePrices([
+    ...TICKER_SYMBOLS,
+    ...(data?.openPositions ?? []).map((position) => baseAsset(position.symbol)),
+  ]);
 
   return (
     <>
       <FilterBar title="Dashboard" actions={<AddTradeDialog onSaved={refresh} />} />
+      <PriceTicker prices={live.prices} error={live.error} />
       <DashboardContent
         data={data}
         loading={loading}
         error={error}
         refresh={refresh}
         query={query}
+        prices={live.prices}
       />
     </>
   );
@@ -116,12 +124,14 @@ function DashboardContent({
   error,
   refresh,
   query,
+  prices,
 }: {
   data: StatsPayload | null;
   loading: boolean;
   error: string | null;
   refresh: () => void;
   query: string;
+  prices: Record<string, LivePrice>;
 }) {
   if (loading && !data) return <DashboardSkeleton />;
   if (!data)
@@ -560,23 +570,44 @@ function DashboardContent({
                       {data.openPositions.length === 0 && (
                         <Empty label="Flat — no open positions" />
                       )}
-                      {data.openPositions.map((position) => (
-                        <div
-                          key={position.key}
-                          className="dashboard-activity-row flex items-center justify-between rounded-md px-2 py-1.5 text-sm"
-                        >
-                          <span className="flex items-center gap-2">
-                            <Badge variant="secondary">{position.direction.toUpperCase()}</Badge>
-                            {position.symbol}
-                          </span>
-                          <span className="tnum text-xs text-muted-foreground">
-                            {fmtNumber(position.quantity, 4)} @{" "}
-                            <MonetaryValue>
-                              {fmtNumber(position.avgEntry)} {position.currency}
-                            </MonetaryValue>
-                          </span>
-                        </div>
-                      ))}
+                      {data.openPositions.map((position) => {
+                        const quote = prices[baseAsset(position.symbol) ?? ""];
+                        return (
+                          <div
+                            key={position.key}
+                            className="dashboard-activity-row flex items-center justify-between gap-2 rounded-md px-2 py-1.5 text-sm"
+                          >
+                            <span className="flex items-center gap-2">
+                              <Badge variant="secondary">{position.direction.toUpperCase()}</Badge>
+                              {position.symbol}
+                            </span>
+                            <span className="flex flex-wrap items-center justify-end gap-x-3">
+                              <span className="tnum text-xs text-muted-foreground">
+                                {fmtNumber(position.quantity, 4)} @{" "}
+                                <MonetaryValue>
+                                  {fmtNumber(position.avgEntry)} {position.currency}
+                                </MonetaryValue>
+                              </span>
+                              {quote && (
+                                <>
+                                  <span className="tnum text-xs text-muted-foreground">
+                                    now {fmtPrice(quote.price)}
+                                  </span>
+                                  <Pnl
+                                    value={unrealizedPnl(
+                                      position.direction,
+                                      position.quantity,
+                                      position.avgEntry,
+                                      quote.price,
+                                    )}
+                                    currency={position.currency}
+                                  />
+                                </>
+                              )}
+                            </span>
+                          </div>
+                        );
+                      })}
                     </TabsContent>
                   </Tabs>
                 </CardContent>
