@@ -13,6 +13,9 @@ const createDb = () => {
   const dir = dataDir();
   mkdirSync(dir, { recursive: true });
   const sqlite = new Database(join(dir, "journal.db"));
+  // Wait instead of failing with SQLITE_BUSY when another process (e.g. parallel
+  // `next build` workers) is bootstrapping the same file.
+  sqlite.pragma("busy_timeout = 10000");
   sqlite.pragma("journal_mode = WAL");
   sqlite.pragma("foreign_keys = ON");
   sqlite.exec(BOOTSTRAP_SQL);
